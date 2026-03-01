@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amingan — Comédien · Stand-upper</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,900;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0c0c0c;
+      --white: #f5f2ee;
+      --red: #c0392b;
+      --red-dark: #96281b;
+      --gray: #999;
+      --gray-light: #e8e4df;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 5rem;
+      background: rgba(12,12,12,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.55;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 5rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ligne verticale décorative */
+    .hero::after {
+      content: '';
+      position: absolute;
+      left: 50%; top: 15%; bottom: 15%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--border), transparent);
+    }
+
+    .hero-left { padding-top: 5rem; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 1px;
+      background: var(--red);
+    }
+
+    .hero-name {
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero-roles {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-roles span {
+      color: var(--red);
+      margin: 0 0.4rem;
+      opacity: 0.7;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: rgba(245,242,238,0.65);
+      max-width: 420px;
+      margin-bottom: 3rem;
+      font-weight: 300;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(245,242,238,0.25);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--white); }
+
+    /* PHOTO HERO */
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 5rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-photo {
+      width: 380px;
+      height: 480px;
+      background: #1a1a1a;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-photo::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--red);
+    }
+    .photo-icon { font-size: 3rem; opacity: 0.2; }
+    .photo-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-align: center;
+      padding: 0 2rem;
+    }
+    .photo-sub {
+      font-size: 0.65rem;
+      color: rgba(153,153,153,0.5);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── À PROPOS ── */
+    #apropos {
+      padding: 8rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+      align-items: start;
+      border-top: 1px solid var(--border);
+    }
+    .section-num {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.6rem;
+    }
+    .section-heading {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .apropos-text {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: rgba(245,242,238,0.75);
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+    .apropos-text strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+    .apropos-tags {
+      display: flex; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.8rem;
+      color: var(--gray);
+    }
+
+    /* ── GALERIE ── */
+    #galerie {
+      padding: 8rem 5rem;
+      border-top: 1px solid var(--border);
+    }
+    .galerie-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+    .galerie-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 260px 260px;
+      gap: 1px;
+    }
+    .galerie-item {
+      background: #151515;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .galerie-item:first-child {
+      grid-row: span 2;
+    }
+    .galerie-item:hover { background: #1e1e1e; }
+    .galerie-item::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 0;
+      background: var(--red);
+      transition: height 0.3s ease;
+      opacity: 0.6;
+    }
+    .galerie-item:hover::after { height: 2px; }
+    .galerie-icon { font-size: 2rem; opacity: 0.15; }
+    .galerie-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(153,153,153,0.6);
+    }
+    .galerie-sublabel {
+      font-size: 0.6rem;
+      color: rgba(153,153,153,0.3);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── SPECTACLES ── */
+    #spectacles {
+      padding: 8rem 5rem;
+      border-top: 1px solid var(--border);
+      background: #0a0a0a;
+    }
+    .spectacles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      margin-top: 3rem;
+      border: 1px solid var(--border);
+    }
+    .spectacle-card {
+      padding: 2.5rem;
+      border-right: 1px solid var(--border);
+      position: relative;
+      transition: background 0.3s;
+    }
+    .spectacle-card:last-child { border-right: none; }
+    .spectacle-card:hover { background: #111; }
+    .spectacle-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: rgba(192,57,43,0.1);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .spectacle-type {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.6rem;
+    }
+    .spectacle-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+    .spectacle-cta {
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      transition: letter-spacing 0.2s;
+    }
+    .spectacle-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .spectacle-link:hover .spectacle-cta { letter-spacing: 0.25em; }
+    .spectacle-link:hover { background: #111; }
+    .placeholder-tag {
+      display: inline;
+      color: rgba(192,57,43,0.5);
+      font-style: italic;
+      border-bottom: 1px dashed rgba(192,57,43,0.3);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 8rem 5rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-intro {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(245,242,238,0.6);
+      margin-top: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .contact-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-line {
+      display: flex; align-items: center; gap: 1.2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-line:last-child { border-bottom: none; }
+    .contact-icon {
+      font-size: 1.1rem;
+      width: 36px; text-align: center; flex-shrink: 0;
+    }
+    .contact-info-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 0.2rem;
+    }
+    .contact-info-val {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+    .contact-info-val a {
+      color: inherit; text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-info-val a:hover { color: var(--red); }
+
+    /* RÉSEAUX */
+    .socials-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+      margin-top: 3rem;
+    }
+    .socials { display: flex; flex-direction: column; gap: 0.8rem; }
+    .social-link {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .social-link:hover { border-color: var(--red); background: rgba(192,57,43,0.05); }
+    .social-link-icon { font-size: 1.1rem; }
+    .social-link-name { flex: 1; }
+    .social-link-handle { font-size: 0.72rem; color: var(--gray); }
+    .social-arrow { opacity: 0.3; font-size: 0.8rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: rgba(153,153,153,0.5);
+      letter-spacing: 0.08em;
+    }
+    footer span { color: var(--red); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 8rem 2rem 4rem; gap: 3rem; }
+      .hero::after { display: none; }
+      .hero-right { display: none; }
+      #apropos { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 2rem; }
+      #galerie { padding: 5rem 2rem; }
+      .galerie-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .galerie-item:first-child { grid-row: span 1; }
+      #spectacles { padding: 5rem 2rem; }
+      #contact { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+      footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AMIN<span>GAN</span></div>
+  <ul class="nav-links">
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#spectacles">Prestations</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Bénin · Scène · Humour</div>
+    <h1 class="hero-name">Amingan</h1>
+    <p class="hero-roles">
+      Comédien <span>•</span> Humouriste <span>•</span> Stand-upper
+    <p class="hero-desc">
+      Je suis DAHOUNTO Sêgla Juste Bonheur, comédien et stand-upper.
+      À travers la scène, j'explore la société avec légèreté et profondeur.
+    </p>
+    <div class="hero-btns">
+      <a href="#spectacles" class="btn-primary">Voir mes spectacles</a>
+      <a href="#contact" class="btn-outline">Me contacter</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-photo">
+      <div class="photo-icon">📸</div>
+      <div class="photo-label">Ta photo sur scène</div>
+      <div class="photo-sub"><img src="P5.jpg" alt="Juste entrain de revendiquer" style="width:100%; height:100%; object-fit:cover;"/></div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div>
+    <p class="section-num">01 — À propos</p>
+    <h2 class="section-heading">Qui est<br>Amingan ?</h2>
+  </div>
+  <div>
+    <p class="apropos-text">
+      Je suis <strong>comédien et stand-upper</strong> résidant au Bénin et passionné par l'humour absurde et le comique de situation.
+      Je construis mon parcours avec détermination, créativité et ambition.
+    </p>
+    <p class="apropos-text">
+      À travers la scène, j'explore la société avec légèreté et profondeur.
+      J'ai choisi de transformer mes questionnements en sketchs, mes défis en discipline,
+      et mes idées en œuvres.
+    </p>
+    <div class="apropos-tags">
+      <span class="tag">Stand-up</span>
+      <span class="tag">Théâtre</span>
+      <span class="tag">Humour</span>
+    </div>
+  </div>
+</section>
+
+<!-- SPECTACLES -->
+<section id="spectacles">
+  <p class="section-num">02 — Prestations</p>
+  <h2 class="section-heading">Mes prestations</h2>
+  <div class="spectacles-grid">
+
+    <a href="standup.html" class="spectacle-card spectacle-link">
+      <div class="spectacle-num">01</div>
+      <div class="spectacle-type">Stand-up</div>
+      <div class="spectacle-cta">Voir mes sketchs →</div>
+    </a>
+
+    <a href="theatre.html" class="spectacle-card spectacle-link">
+      <div class="spectacle-num">02</div>
+      <div class="spectacle-type">Théâtre</div>
+      <div class="spectacle-cta">Voir mes prestations →</div>
+    </a>
+
+  </div>
+
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="galerie-header">
+    <div>
+      <p class="section-num">03 — Galerie</p>
+      <h2 class="section-heading">En images</h2>
+    </div>
+  </div>
+  <div class="galerie-grid">
+
+    <div class="galerie-item">
+      <div class="galerie-icon"></div>
+      <div class="galerie-label"></div>
+      <div class="galerie-sublabel"><img src="P1.jpg" alt="Juste sur scène protestant" style="width:100%; height:100%; object-fit:cover;"/></div>
+    </div>
+
+    <div class="galerie-item">
+      <div class="galerie-sublabel"><img src="P3.jpg" alt="Juste sur scène souffrant" style="width:100%; height:100%; object-fit:cover;" /></div>
+    </div>
+
+    <div class="galerie-item">
+      <div class="galerie-sublabel"><img src="P2.jpg" alt="Juste sur criant" style="width:100%; height:100%; object-fit:cover;"/></div>
+    </div>
+
+    <div class="galerie-item">
+      <div class="galerie-sublabel"><img src="P6.jpg" alt="Juste dans un rôle de prêtre sur scène" style="width:100%; height:100%; object-fit:cover;"/></div>
+    </div>
+
+    <div class="galerie-item">
+      <div class="galerie-sublabel"><img src="P4.jpg" alt="Juste sur scène se fesant agresser" style="width:100%; height:100%; object-fit:cover;"/></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <p class="section-num">04 — Contact</p>
+    <h2 class="section-heading">Travaillons<br>ensemble</h2>
+    <p class="contact-intro">
+      Pour un spectacle, une collaboration, une prestation ou simplement pour échanger — je suis disponible.
+    </p>
+    <div class="contact-list">
+      <div class="contact-line">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-val"><a href="/cdn-cgi/l/email-protection#86ecf3f5f2e3e2e7eee9f3e8f2e9c6e1ebe7efeaa8e5e9eb"><span class="__cf_email__" data-cfemail="86ecf3f5f2e3e2e7eee9f3e8f2e9c6e1ebe7efeaa8e5e9eb">[email&#160;protected]</span></a></div>
+        </div>
+      </div>
+      <div class="contact-line">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-info-label">WhatsApp</div>
+          <div class="contact-info-val"><a href="https://wa.me/0161538678">0161538678</a></div>
+        </div>
+      </div>
+      <div class="contact-line">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-info-label">Localisation</div>
+          <div class="contact-info-val">Parakou/Banikanni</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="socials-title">Suivre Amingan</p>
+    <div class="socials">
+      <a href="https://www.facebook.com/profile.php?id=61575237877493" target="_blank" class="social-link">
+        <span class="social-link-icon">👤</span>
+        <span class="social-link-name">Facebook</span>
+        <span class="social-link-handle">Amingan</span>
+        <span class="social-arrow">→</span>
+      </a>
+      <a href="#" class="social-link"style="display:none">
+        <span class="social-link-icon">📸</span>
+        <span class="social-link-name">Instagram</span>
+        <span class="social-link-handle placeholder-tag">@handle à compléter</span>
+        <span class="social-arrow">→</span>
+      </a>
+      <a href="#" class="social-link"style="display:none">
+        <span class="social-link-icon">🎵</span>
+        <span class="social-link-name">TikTok</span>
+        <span class="social-link-handle placeholder-tag">@handle à compléter</span>
+        <span class="social-arrow">→</span>
+      </a>
+      <a href="#" class="social-link"style="display:none">
+        <span class="social-link-icon">▶️</span>
+        <span class="social-link-name">YouTube</span>
+        <span class="social-link-handle placeholder-tag">Chaîne à compléter</span>
+        <span class="social-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <s
